@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài Kiểm Tra Tiếng Anh Tương Tác - Ms Lê Hằng English</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-grad-1: #8854C0;
+            --bg-grad-2: #FDCB6E;
+            --bg-grad-3: #00C9A7;
+            --bg-grad-4: #E84393;
+            --correct-color: #00D26A;
+            --correct-shadow: #00A352;
+            --wrong-color: #FF4757;
+            --wrong-shadow: #D63031;
+            --btn-default: #F0F3F8;
+            --btn-shadow: #CBD0D9;
+            --text-dark: #2D3436;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Nunito', 'Quicksand', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(-45deg, var(--bg-grad-1), var(--bg-grad-2), var(--bg-grad-3), var(--bg-grad-4));
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            position: relative;
+            padding: 20px 10px 60px 10px;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* SVG Background Patterns */
+        .bg-patterns {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.25;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cpath fill='%23FFFFFF' d='M30 15 l3 7 h7 l-5 5 l2 7 l-7-4 l-7 4 l2-7 l-5-5 h7 z M80 70 l4 9 h9 l-7 6 l3 9 l-9-5 l-9 5 l3-9 l-7-6 h9 z M15 85 a 8 8 0 1 0 16 0 a 8 8 0 1 0 -16 0 M90 20 a 10 10 0 1 0 20 0 a 10 10 0 1 0 -20 0'%3E%3C/path%3E%3C/svg%3E");
+            animation: floatingPattern 25s linear infinite;
+        }
+
+        @keyframes floatingPattern {
+            from { background-position: 0 0; }
+            to { background-position: 500px 1000px; }
+        }
+
+        .main-wrapper {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header Styling */
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .teacher-tag {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.92);
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: #8854C0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom: 12px;
+        }
+
+        /* Banner Notification */
+        .notice-banner {
+            background: #FFF3BF;
+            border: 3px solid #FCC419;
+            border-radius: 20px;
+            padding: 16px 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+            margin-bottom: 25px;
+            animation: pulseBanner 2s infinite alternate;
+        }
+
+        @keyframes pulseBanner {
+            0% { transform: scale(0.99); }
+            100% { transform: scale(1.01); }
+        }
+
+        .notice-title {
+            color: #E67700;
+            font-size: 1.1rem;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        .notice-body {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #495057;
+            text-align: center;
+            line-height: 1.5;
+        }
+
+        .notice-highlight {
+            display: block;
+            margin-top: 6px;
+            color: #D9480F;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        /* Question Cards */
+        .question-card {
+            background: rgba(255, 255, 255, 0.96);
+            border-radius: 24px;
+            padding: 24px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+            border: 4px solid #FFFFFF;
+            transition: transform 0.2s ease;
+        }
+
+        .section-tag {
+            display: inline-block;
+            background: #E84393;
+            color: white;
+            font-weight: 800;
+            padding: 2px 10px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            margin-bottom: 8px;
+        }
+
+        .question-number {
+            display: inline-block;
+            background: #8854C0;
+            color: white;
+            font-weight: 900;
+            padding: 4px 14px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+            margin-left: 6px;
+        }
+
+        .question-text {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #2D3436;
+            margin-bottom: 18px;
+            line-height: 1.6;
+        }
+
+        /* Formatting underlined target words in question prompt */
+        .question-text u {
+            text-decoration: none;
+            border-bottom: 3px solid #E84393;
+            color: #D63031;
+            font-weight: 900;
+            padding-bottom: 2px;
+        }
+
+        /* Options Grid */
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        @media (min-width: 600px) {
+            .options-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .option-btn {
+            background: var(--btn-default);
+            border: 2px solid #DCDFE6;
+            border-radius: 18px;
+            padding: 14px 18px;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #2D3436;
+            cursor: pointer;
+            box-shadow: 0 6px 0 var(--btn-shadow);
+            transition: all 0.15s ease;
+            text-align: left;
+            position: relative;
+            outline: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 0 var(--btn-shadow);
+            background: #FFFFFF;
+        }
+
+        .option-btn:active:not(:disabled) {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 var(--btn-shadow);
+        }
+
+        .option-btn.correct {
+            background: var(--correct-color) !important;
+            color: white !important;
+            border-color: #00B159 !important;
+            box-shadow: 0 6px 0 var(--correct-shadow) !important;
+        }
+
+        .option-btn.wrong {
+            background: var(--wrong-color) !important;
+            color: white !important;
+            border-color: #E03B4B !important;
+            box-shadow: 0 6px 0 var(--wrong-shadow) !important;
+            animation: shake 0.4s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+
+        /* Explanation Box */
+        .explanation-box {
+            margin-top: 20px;
+            background: #F8F9FA;
+            border-left: 6px solid #8854C0;
+            border-radius: 12px;
+            padding: 16px;
+            display: none;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .exp-title {
+            font-weight: 900;
+            color: #8854C0;
+            margin-bottom: 8px;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .exp-step {
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: #2D3436;
+        }
+
+        .exp-step-title {
+            font-weight: 800;
+            color: #0984E3;
+        }
+
+        /* Bottom Submit Area */
+        .submit-section {
+            text-align: center;
+            margin: 40px 0 20px 0;
+        }
+
+        .submit-btn {
+            background: #00C9A7;
+            color: white;
+            font-size: 1.4rem;
+            font-weight: 900;
+            padding: 16px 48px;
+            border: none;
+            border-radius: 30px;
+            box-shadow: 0 8px 0 #00967D;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 11px 0 #00967D;
+        }
+
+        .submit-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 3px 0 #00967D;
+        }
+
+        /* Result Modal Popup */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 28px;
+            padding: 32px 24px;
+            max-width: 480px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            animation: popUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+        }
+
+        @keyframes popUp {
+            from { transform: scale(0.6); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .score-badge {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            background: #FDCB6E;
+            color: #D63031;
+            font-size: 2.2rem;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px auto;
+            box-shadow: 0 8px 0 #E1B12C;
+        }
+
+        .modal-feedback {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: #2D3436;
+            margin: 15px 0 25px 0;
+            line-height: 1.5;
+        }
+
+        .close-modal-btn {
+            background: #8854C0;
+            color: white;
+            font-weight: 800;
+            font-size: 1.1rem;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            box-shadow: 0 5px 0 #6C38A1;
+        }
+
+        /* Confetti Canvas */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 99;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-patterns"></div>
+    <canvas id="confetti-canvas"></canvas>
+
+    <div class="main-wrapper">
+        <header>
+            <div class="teacher-tag">Giáo viên tạo: Ms Lê Hằng English</div>
+        </header>
+
+        <div class="notice-banner">
+            <div class="notice-title">⚠️ LỜI NHẮC CỰC KỲ QUAN TRỌNG ⚠️</div>
+            <div class="notice-body">
+                Chỉ có đọc kỹ giải thích ngay sau mỗi câu, sau đó ghi lại từ vựng/cấu trúc mới vào vở để học thì mới thực sự giỏi lên.
+                Làm cho xong mà không đọc giải thích hay đọc qua loa không ghi chép thì chỉ tốn thời gian vô ích!
+                <span class="notice-highlight">* Kéo tới đâu, làm tới đó! *</span>
+            </div>
+        </div>
+
+        <!-- Dynamic Questions Container -->
+        <div id="quiz-container"></div>
+
+        <div class="submit-section">
+            <button class="submit-btn" onclick="submitQuiz()">NỘP BÀI THI 🚀</button>
+        </div>
+    </div>
+
+    <!-- Result Modal -->
+    <div class="modal-overlay" id="result-modal">
+        <div class="modal-content">
+            <div class="score-badge" id="modal-score">0/14</div>
+            <h2 style="color: #8854C0; font-weight: 900;" id="modal-title">KẾT QUẢ BÀI THI</h2>
+            <div class="modal-feedback" id="modal-msg"></div>
+            <button class="close-modal-btn" onclick="closeModal()">Đóng & Xem Lại Bài</button>
+        </div>
+    </div>
+
+    <script>
+        // --- COMPLETE QUIZ DATA FROM THE IMAGE (TASK 1, TASK 2, TASK 3) ---
+        const quizData = [
+            // TASK 1: FIND THE MISTAKE (3 QUESTIONS)
+            {
+                section: "Task 1: Error Correction",
+                question: "1. We didn't <u>get</u> <u>some</u> noodles <u>left</u> <u>for</u> breakfast.",
+                options: ["A. get", "B. some", "C. left", "D. for"],
+                correct: 1,
+                explanation: {
+                    step1: "Dịch câu gốc: Chúng tớ không còn chút mì nào cho bữa sáng.",
+                    step2: "Phân tích 4 từ gạch chân:<br>• A. get: Động từ nguyên thể sau 'didn't'<br>• B. some: Lượng từ (SAI)<br>• C. left: Còn lại / Còn thừa<br>• D. for: Giới từ chỉ bữa ăn",
+                    step3: "Tại sao chọn B? Trong câu phủ định ('didn't get'), ta phải dùng lượng từ <b>any</b> chứ không dùng <b>some</b>. Sửa <b>some</b> thành <b>any</b>.",
+                    step4: "Tại sao A, C, D đúng? 'didn't get' chia đúng thì quá khứ phủ định; 'left for breakfast' hợp ngữ pháp."
+                }
+            },
+            {
+                section: "Task 1: Error Correction",
+                question: "2. My mother <u>doesn't</u> enjoy country music, <u>and</u> I <u>don't</u> like it, <u>too</u>.",
+                options: ["A. doesn't", "B. and", "C. don't", "D. too"],
+                correct: 3,
+                explanation: {
+                    step1: "Dịch câu gốc: Mẹ tớ không thích nhạc quê hương, và tớ cũng không thích nó.",
+                    step2: "Phân tích 4 từ gạch chân:<br>• A. doesn't: Trợ động từ phủ định ngôi thứ 3<br>• B. and: Liên từ nối<br>• C. don't: Trợ động từ phủ định ngôi thứ 1<br>• D. too: Từ đồng tình ở cuối câu (SAI)",
+                    step3: "Tại sao chọn D? Từ 'too' dùng để đồng tình ở cuối câu KHẲNG ĐỊNH. Ở vế phủ định ('don't like it'), từ đồng tình ở cuối câu bắt buộc phải là <b>either</b>. Sửa <b>too</b> thành <b>either</b>.",
+                    step4: "Tại sao A, B, C đúng? Doesn't enjoy và don't like đều chia đúng trợ động từ phủ định ở thì hiện tại đơn."
+                }
+            },
+            {
+                section: "Task 1: Error Correction",
+                question: "3. Nam has <u>a</u> terrible toothache, <u>so</u> he doesn't <u>want</u> to <u>see</u> a dentist.",
+                options: ["A. a", "B. so", "C. want", "D. see"],
+                correct: 1,
+                explanation: {
+                    step1: "Dịch câu gốc: Nam bị đau răng rất dữ dội, nhưng cậu ấy lại không muốn đi khám bác sĩ nha khoa.",
+                    step2: "Phân tích 4 từ gạch chân:<br>• A. a: Mạo từ đứng trước 'terrible toothache'<br>• B. so: Liên từ chỉ kết quả (SAI LOGIC)<br>• C. want: Động từ nguyên thể sau 'doesn't'<br>• D. see: Động từ nguyên thể sau 'want to'",
+                    step3: "Tại sao chọn B? Hai vế mang ý nghĩa tương phản (bị đau răng nhưng lại không chịu đi khám bác sĩ). Do đó, liên từ chỉ kết quả 'so' (cho nên) bị sai nghĩa logic. Sửa <b>so</b> thành <b>but</b> (nhưng).",
+                    step4: "Tại sao A, C, D đúng? 'a terrible toothache' và 'want to see' hoàn toàn đúng cấu trúc ngữ pháp."
+                }
+            },
+
+            // TASK 2: CONVERSATIONAL EXCHANGES (2 QUESTIONS)
+            {
+                section: "Task 2: Conversational Exchanges",
+                question: "1. Phong: 'We'll go to the cinema next Saturday. Can you go, too?'<br>Nick: '_____ . I'll have to ask my parents first.'",
+                options: ["A. Please don't say so", "B. Let me see", "C. It isn't my thing", "D. I don't feel like it"],
+                correct: 1,
+                explanation: {
+                    step1: "Dịch câu: Phong: 'Thứ Bảy tuần sau chúng tớ sẽ đi xem phim. Cậu đi cùng được không?' - Nick: '_____ . Tớ sẽ phải hỏi ý kiến bố mẹ tớ trước đã.'",
+                    step2: "Dịch nghĩa 4 đáp án:<br>• A. Please don't say so: Xin đừng nói vậy<br>• B. Let me see: Để tớ xem / Để tớ suy nghĩ đã<br>• C. It isn't my thing: Tớ không thích thứ đó<br>• D. I don't feel like it: Tớ không hứng thú lắm",
+                    step3: "Tại sao chọn B? 'Let me see' (Để tớ xem đã) là câu đáp thể hiện sự cân nhắc trước khi đưa ra quyết định, hoàn toàn khớp với vế sau 'phải hỏi ý kiến bố mẹ'.",
+                    step4: "Tại sao A, C, D sai? Đều là các câu từ chối thẳng thừng hoặc không liên quan ngữ cảnh."
+                }
+            },
+            {
+                section: "Task 2: Conversational Exchanges",
+                question: "2. Lan: 'Thanks a lot for the lovely dinner.'<br>Hoa: '_____ '",
+                options: ["A. You're welcome", "B. I'd love to", "C. Yes. That's alright", "D. It's all right"],
+                correct: 0,
+                explanation: {
+                    step1: "Dịch câu: Lan: 'Cảm ơn bạn rất nhiều vì bữa tối tuyệt vời.' - Hoa: '_____ '",
+                    step2: "Dịch nghĩa 4 đáp án:<br>• A. You're welcome: Không có gì đâu (Đáp lại lời cảm ơn)<br>• B. I'd love to: Tớ rất thích (Đáp lại lời mời)<br>• C. Yes. That's alright: Ùm. Không sao cả<br>• D. It's all right: Mọi thứ ổn cả (Đáp lại lời xin lỗi)",
+                    step3: "Tại sao chọn A? Cụm 'You're welcome' là mẫu câu giao tiếp chuẩn nhất dùng để đáp lại lời cảm ơn từ người khác.",
+                    step4: "Tại sao B, C, D sai? B dùng để nhận lời mời; C và D không phải mẫu câu lịch sự chuẩn khi đáp lại lời cảm ơn bữa tối."
+                }
+            },
+
+            // TASK 3: MULTIPLE CHOICE QUESTIONS (9 QUESTIONS)
+            {
+                section: "Task 3: Multiple Choice",
+                question: "1. You can see many interesting portraits in that _____ .",
+                options: ["A. art gallery", "B. instrument", "C. puppeteer", "D. community"],
+                correct: 0,
+                explanation: {
+                    step1: "Dịch câu: Bạn có thể ngắm nhìn nhiều bức chân dung thú vị trong phòng trưng bày nghệ thuật đó.",
+                    step2: "Dịch nghĩa 4 đáp án:<br>• A. art gallery (n): Phòng trưng bày nghệ thuật<br>• B. instrument (n): Nhạc cụ<br>• C. puppeteer (n): Nghệ sĩ múa rối<br>• D. community (n): Cộng đồng",
+                    step3: "Tại sao chọn A? Nơi trưng bày các bức tranh chân dung (portraits) chính là phòng trưng bày nghệ thuật (art gallery).",
+                    step4: "Tại sao B, C, D sai? Nhạc cụ, nghệ sĩ hay cộng đồng không phải là địa điểm trưng bày tranh."
+                }
+            },
+            {
+                section: "Task 3: Multiple Choice",
+                question: "2. The _____ of pancake are flour, milk, and sugar.",
+                options: ["A. dish", "B. dishes", "C. ingredients", "D. ingredient"],
+                correct: 2,
+                explanation: {
+                    step1: "Dịch câu: Các nguyên liệu của món bánh kếp là bột mì, sữa và đường.",
+                    step2: "Phân tích từ vựng và ngữ pháp:<br>• flour, milk, sugar (bột mì, sữa, đường) là nguyên liệu chế biến món ăn -> Dùng từ 'ingredients'.<br>• Động từ To Be đằng sau là 'are' (số nhiều) -> Danh từ đứng trước phải ở dạng số nhiều.",
+                    step3: "Tại sao chọn C? 'ingredients' vừa đúng nghĩa 'nguyên liệu' vừa chia đúng dạng số nhiều.",
+                    step4: "Tại sao A, B, D sai? Dish/Dishes có nghĩa là món ăn/đĩa; D 'ingredient' ở dạng số ít sai với động từ 'are'."
+                }
+            },
+            {
+                section: "Task 3: Multiple Choice",
+                question: "3. Minh _____ 100 postcards last week..",
+                options: ["A. makes", "B. made", "C. is making", "D. make"],
+                correct: 1,
+                explanation: {
+                    step1: "Dịch câu: Minh đã làm 100 tấm bưu thiếp vào tuần trước.",
+                    step2: "Phân tích thì động từ:<br>• Dấu hiệu nhận biết 'last week' (tuần trước) -> Chia thì Quá khứ đơn ($V_2$).",
+                    step3: "Tại sao chọn B? 'made' là dạng quá khứ đơn bất quy tắc của động từ 'make'.",
+                    step4: "Tại sao A, C, D sai? A và D là hiện tại đơn; C là hiện tại tiếp diễn."
+                }
+            },
+            {
+                section: "Task 3: Multiple Choice",
+                question: "4. Did you buy _____ bottle of cooking oil yesterday?",
+                options: ["A. many", "B. some", "C. a lot", "D. a"],
+                correct: 3,
+                explanation: {
+                    step1: "Dịch câu: Hôm qua bạn có mua một chai dầu ăn không?",
+                    step2: "Phân tích danh từ 'bottle':<br>• 'bottle' là danh từ đếm được số ít (không có đuôi 's').",
+                    step3: "Tại sao chọn D? Mạo từ 'a' đứng trước danh từ đếm được số ít bắt đầu bằng một phụ âm -> 'a bottle of cooking oil'.",
+                    step4: "Tại sao A, B, C sai? Many, some, a lot (of) đều bắt buộc đi với danh từ số nhiều có 's' hoặc danh từ không đếm được."
+                }
+            },
+            {
+                section: "Task 3: Multiple Choice",
+                question: "5. She needs two _____ of sugar for her cup of coffee.",
+                options: ["A. teaspoons", "B. bars", "C. bottles", "D. glasses"],
+                correct: 0,
+                explanation: {
+                    step1: "Dịch câu: Cô ấy cần hai thìa cà phê đường cho tách cà phê của mình.",
+                    step2: "Dịch nghĩa các đơn vị đếm:<br>• A. teaspoons: Thìa nhỏ / Thìa cà phê<br>• B. bars: Thanh / Thỏi<br>• C. bottles: Chai<br>• D. glasses: Cốc / Ly",
+                    step3: "Tại sao chọn A? Đơn vị đếm đường cho vào tách cà phê phù hợp nhất là 'teaspoons' (thìa cà phê).",
+                    step4: "Tại sao B, C, D sai? Không ai cho 2 chai đường hay 2 ly đường vào 1 tách cà phê nho nhỏ."
+                }
+            },
+            {
+                section: "Task 3: Multiple Choice",
+                question: "6. You will be healthier if you eat _____ fruits and vegetables.",
+                options: ["A. more", "B. less", "C. fewer", "D. little"],
+                correct: 0,
+                explanation: {
+                    step1: "Dịch câu: Bạn sẽ khỏe mạnh hơn nếu bạn ăn nhiều trái cây và rau củ hơn.",
+                    step2: "Phân tích ý nghĩa lời khuyên sức khỏe:<br>• 'healthier' (khỏe mạnh hơn) -> Cần ăn 'nhiều hơn' (more) rau củ quả.",
+                    step3: "Tại sao chọn A? 'more' mang nghĩa nhiều hơn, phù hợp với nguyên lý dinh dưỡng giúp cơ thể khỏe mạnh.",
+                    step4: "Tại sao B, C, D sai? Less / Fewer / Little mang nghĩa ít đi, ăn ít rau củ sẽ không thể khỏe hơn."
+                }
+            },
+            {
+                section: "Task 3: Multiple Choice",
+                question: "7. I think the price of this painting is _____ the price of that one.",
+                options: ["A. the same", "B. the same as", "C. more than", "D. as well as"],
+                correct: 1,
+                explanation: {
+                    step1: "Dịch câu: Tớ nghĩ giá của bức tranh này bằng với giá của bức tranh kia.",
+                    step2: "Phân tích cấu trúc so sánh bằng:<br>• the same + N + as + N (giống / bằng như...).",
+                    step3: "Tại sao chọn B? Đứng giữa hai đối tượng so sánh 'the price of this painting' và 'the price of that one' cần cụm 'the same as'.",
+                    step4: "Tại sao A, C, D sai? A 'the same' thiếu giới từ 'as'; C và D không đúng cấu trúc so sánh bằng giá cả."
+                }
+            },
+            {
+                section: "Task 3: Multiple Choice",
+                question: "8. I don't want to stay at home; I want to watch that show _____ .",
+                options: ["A. by person", "B. to person", "C. in person", "D. at person"],
+                correct: 2,
+                explanation: {
+                    step1: "Dịch câu: Tớ không muốn ở nhà; tớ muốn đi xem buổi biểu diễn đó trực tiếp / tận mắt.",
+                    step2: "Phân tích cụm từ cố định:<br>• in person (adv): Trực tiếp / Bằng xương bằng thịt / Tận mắt chứng kiến.",
+                    step3: "Tại sao chọn C? Cụm 'watch the show in person' nghĩa là đi xem trực tiếp tại sân khấu thay vì xem qua TV.",
+                    step4: "Tại sao A, B, D sai? Các giới từ by/to/at không đi với 'person' để tạo thành cụm từ có nghĩa này."
+                }
+            },
+            {
+                section: "Task 3: Multiple Choice",
+                question: "9. Street painting began _____ the 16th century.",
+                options: ["A. in", "B. on", "C. at", "D. under"],
+                correct: 0,
+                explanation: {
+                    step1: "Dịch câu: Nghệ thuật vẽ tranh đường phố đã bắt đầu vào thế kỷ thứ 16.",
+                    step2: "Phân tích quy tắc giới từ chỉ thời gian:<br>• In + Thế kỷ / Thập kỷ / Năm / Tháng / Mùa.",
+                    step3: "Tại sao chọn A? Trước danh từ chỉ thế kỷ ('the 16th century') bắt buộc dùng giới từ 'in'.",
+                    step4: "Tại sao B, C, D sai? On dùng cho ngày/thứ; At dùng cho giờ giấc cụ thể."
+                }
+            }
+        ];
+
+        // Global State variables
+        let userAnswers = new Array(quizData.length).fill(null);
+
+        // Web Audio API Sound Generators
+        function playCorrectSound() {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(523.25, ctx.currentTime); // C5
+                osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.25); // A5
+                gain.gain.setValueAtTime(0.2, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.3);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.3);
+            } catch(e){}
+        }
+
+        function playWrongSound() {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(220, ctx.currentTime); // A3
+                osc.frequency.linearRampToValueAtTime(130, ctx.currentTime + 0.3); // C3
+                gain.gain.setValueAtTime(0.2, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.3);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.3);
+            } catch(e){}
+        }
+
+        // Pure JS Confetti Effect
+        function triggerConfetti() {
+            const canvas = document.getElementById('confetti-canvas');
+            if(!canvas) return;
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            
+            const particles = [];
+            const colors = ['#00D26A', '#FF4757', '#FDCB6E', '#8854C0', '#00C9A7', '#E84393'];
+            
+            for(let i=0; i<90; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    size: Math.random() * 8 + 4,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    vx: (Math.random() - 0.5) * 4,
+                    vy: Math.random() * 4 + 3,
+                    rot: Math.random() * 360,
+                    rotSpeed: (Math.random() - 0.5) * 8
+                });
+            }
+
+            let frame = 0;
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.rot += p.rotSpeed;
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate(p.rot * Math.PI / 180);
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size);
+                    ctx.restore();
+                });
+                frame++;
+                if(frame < 100) {
+                    requestAnimationFrame(animate);
+                } else {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                }
+            }
+            animate();
+        }
+
+        // Shuffle Array Function
+        function shuffleOptions(array) {
+            let arr = array.map((opt, idx) => ({ text: opt, originalIndex: idx }));
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        // Render Questions
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = '';
+
+            quizData.forEach((q, qIdx) => {
+                const shuffled = shuffleOptions(q.options);
+                q.shuffledOptions = shuffled;
+
+                const card = document.createElement('div');
+                card.className = 'question-card';
+                card.id = `q-card-${qIdx}`;
+
+                let optionsHTML = '';
+                shuffled.forEach((opt, optIdx) => {
+                    optionsHTML += `
+                        <button class="option-btn" 
+                                id="opt-${qIdx}-${optIdx}" 
+                                onclick="selectOption(${qIdx}, ${optIdx}, ${opt.originalIndex})">
+                            ${opt.text}
+                        </button>
+                    `;
+                });
+
+                card.innerHTML = `
+                    <div>
+                        <span class="section-tag">${q.section}</span>
+                        <span class="question-number">Câu ${qIdx + 1} / ${quizData.length}</span>
+                    </div>
+                    <div class="question-text">${q.question}</div>
+                    <div class="options-grid" id="opts-grid-${qIdx}">
+                        ${optionsHTML}
+                    </div>
+                    <div class="explanation-box" id="exp-${qIdx}">
+                        <div class="exp-title">💡 GIẢI THÍCH CHI TIẾT TỪ MS LÊ HẰNG:</div>
+                        <div class="exp-step"><span class="exp-step-title">Bước 1 (Dịch câu):</span> ${q.explanation.step1}</div>
+                        <div class="exp-step"><span class="exp-step-title">Bước 2 (Từ vựng/Đáp án):</span><br>${q.explanation.step2}</div>
+                        <div class="exp-step"><span class="exp-step-title">Bước 3 (Tại sao ĐÚNG):</span> ${q.explanation.step3}</div>
+                        <div class="exp-step"><span class="exp-step-title">Bước 4 (Tại sao SAI):</span> ${q.explanation.step4}</div>
+                    </div>
+                `;
+
+                container.appendChild(card);
+            });
+        }
+
+        // Handle User Answer Selection
+        function selectOption(qIdx, shuffledIdx, originalIdx) {
+            if(userAnswers[qIdx] !== null) return; // Prevent changing answer
+
+            const q = quizData[qIdx];
+            userAnswers[qIdx] = (originalIdx === q.correct);
+
+            const grid = document.getElementById(`opts-grid-${qIdx}`);
+            const buttons = grid.querySelectorAll('.option-btn');
+            
+            // Disable all buttons in this card
+            buttons.forEach(btn => btn.disabled = true);
+
+            const selectedBtn = document.getElementById(`opt-${qIdx}-${shuffledIdx}`);
+
+            if(originalIdx === q.correct) {
+                selectedBtn.classList.add('correct');
+                playCorrectSound();
+                triggerConfetti();
+            } else {
+                selectedBtn.classList.add('wrong');
+                playWrongSound();
+                
+                // Highlight correct answer in green
+                q.shuffledOptions.forEach((opt, idx) => {
+                    if(opt.originalIndex === q.correct) {
+                        document.getElementById(`opt-${qIdx}-${idx}`).classList.add('correct');
+                    }
+                });
+            }
+
+            // Show explanation immediately
+            const expBox = document.getElementById(`exp-${qIdx}`);
+            expBox.style.display = 'block';
+        }
+
+        // Submit Quiz & Show Result Modal
+        function submitQuiz() {
+            let correctCount = 0;
+            userAnswers.forEach(ans => {
+                if(ans === true) correctCount++;
+            });
+
+            const total = quizData.length;
+            const percentage = Math.round((correctCount / total) * 100);
+
+            document.getElementById('modal-score').innerText = `${correctCount}/${total}`;
+
+            let feedback = '';
+            if(percentage < 50) {
+                feedback = '“Điểm lần này chưa cao lắm, con cố gắng đọc kỹ giải thích đáp án và làm lại nha. Cô tin con sẽ làm tốt hơn ở lần sau!”';
+            } else if(percentage <= 80) {
+                feedback = '“Con đã có tiến bộ khá ổn rồi, con cố gắng đọc kỹ giải thích đáp án và làm lại nha. Cô tin con sẽ làm tốt hơn ở lần sau!”';
+            } else {
+                feedback = '“Làm tốt lắm, con cố gắng rinh điểm 10 ở lần sau nha!”';
+                triggerConfetti();
+            }
+
+            document.getElementById('modal-msg').innerText = feedback;
+            document.getElementById('result-modal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('result-modal').style.display = 'none';
+        }
+
+        // Initialize Quiz on load
+        window.onload = renderQuiz;
+    </script>
+</body>
+</html>
